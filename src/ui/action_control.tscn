@@ -1,0 +1,158 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckdo31baqsl6l"]
+
+[ext_resource type="Script" uid="uid://cm351juwodbj5" path="res://ui/action_control.gd" id="1_felif"]
+[ext_resource type="Texture2D" uid="uid://phknpy2hvhtk" path="res://ui/ui_frame.tres" id="2_heq48"]
+
+[node name="ActionControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_felif")
+metadata/_custom_type_script = "uid://cm351juwodbj5"
+
+[node name="ActionPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_bottom = 400.0
+grow_horizontal = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ActionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_heq48")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="Talk" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 41.0
+offset_right = 144.0
+offset_bottom = 95.0
+text = "Talk"
+
+[node name="Check" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 115.0
+offset_right = 144.0
+offset_bottom = 169.0
+text = "Check"
+
+[node name="Take" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 198.0
+offset_right = 144.0
+offset_bottom = 252.0
+text = "Take"
+
+[node name="Fight" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 284.0
+offset_right = 144.0
+offset_bottom = 338.0
+text = "Fight"
+
+[node name="Bag" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 44.0
+offset_right = 340.0
+offset_bottom = 98.0
+text = "Bag"
+
+[node name="Cancel" type="Button" parent="ActionPanel"]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 313.0
+offset_right = 357.0
+offset_bottom = 367.0
+text = "Cancel"
+
+[node name="BagPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1028.0
+offset_top = 35.0
+offset_right = -428.0
+offset_bottom = 435.0
+grow_horizontal = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="BagPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_heq48")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="Use" type="Button" parent="BagPanel"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 41.0
+offset_right = 540.0
+offset_bottom = 95.0
+text = "Use"
+
+[node name="Equip" type="Button" parent="BagPanel"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 104.0
+offset_right = 540.0
+offset_bottom = 158.0
+text = "Equip"
+
+[node name="Give" type="Button" parent="BagPanel"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 173.0
+offset_right = 540.0
+offset_bottom = 227.0
+text = "Give"
+
+[node name="Drop" type="Button" parent="BagPanel"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 239.0
+offset_right = 540.0
+offset_bottom = 293.0
+disabled = true
+text = "Drop"
+
+[node name="Cancel" type="Button" parent="BagPanel"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 313.0
+offset_right = 540.0
+offset_bottom = 367.0
+text = "Cancel"
+
+[node name="ItemList" type="ItemList" parent="BagPanel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 46.0
+offset_right = 408.0
+offset_bottom = 346.0

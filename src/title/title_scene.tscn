@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://ce5046itnabg"]
+
+[ext_resource type="Script" uid="uid://b4asd6bs11my" path="res://title/title_control.gd" id="1_vidwl"]
+[ext_resource type="Texture2D" uid="uid://phknpy2hvhtk" path="res://ui/ui_frame.tres" id="2_71k60"]
+[ext_resource type="Texture2D" uid="uid://dp15fho0lt1ma" path="res://title/title_logo.tres" id="3_py2r2"]
+[ext_resource type="AudioStream" uid="uid://cjcopyt0jph4o" path="res://audio/intro.ogg" id="4_py2r2"]
+
+[node name="TitleControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vidwl")
+metadata/_custom_type_script = "uid://b4asd6bs11my"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_71k60")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 167.99998
+offset_right = 481.0
+offset_bottom = 207.99998
+scale = Vector2(7, 7)
+texture = ExtResource("3_py2r2")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 16.0
+offset_right = 910.0
+offset_bottom = 196.0
+theme_override_font_sizes/font_size = 64
+text = "SPACEBOUND"
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 479.0
+offset_right = 659.0
+offset_bottom = 578.0
+theme_override_font_sizes/font_size = 32
+text = "Play"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_py2r2")
+autoplay = true

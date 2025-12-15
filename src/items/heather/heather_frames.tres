@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://u2151pcf3l1i"]
+
+[ext_resource type="Texture2D" uid="uid://dkg1mogm70arn" path="res://textures/heather.png" id="1_atiw0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn40o"]
+atlas = ExtResource("1_atiw0")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn40o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]

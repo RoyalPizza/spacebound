@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://b263ox8suf2jw"]
+
+[ext_resource type="Texture2D" uid="uid://ytk0wjwh0h61" path="res://textures/tileset.png" id="1_uc313"]
+[ext_resource type="Texture2D" uid="uid://bjm28sjcswqot" path="res://textures/enviroment.png" id="2_u5ygo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uc313"]
+texture = ExtResource("1_uc313")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ficqx"]
+texture = ExtResource("2_u5ygo")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.8847237, 8, -6.1139917, 2.0703459, -0.97047424, -3.8818994, 4.5612316, -0.7763796, 8, 5.111168, 8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.4698324, 8, -6.405134, -8, 8, -8, 8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_uc313")
+sources/3 = SubResource("TileSetAtlasSource_ficqx")

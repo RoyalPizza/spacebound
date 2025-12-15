@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmv380u4mq7lo"]
+
+[ext_resource type="Script" uid="uid://bba4f05f0t7xs" path="res://ui/inventory_control.gd" id="1_mkm7k"]
+[ext_resource type="Texture2D" uid="uid://phknpy2hvhtk" path="res://ui/ui_frame.tres" id="2_k5tc3"]
+
+[node name="InventoryControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mkm7k")
+metadata/_custom_type_script = "uid://bba4f05f0t7xs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+texture = ExtResource("2_k5tc3")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="Pizza" type="Label" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 27.0
+offset_right = 98.0
+offset_bottom = 73.0
+text = "Pizza"
+
+[node name="PizzaValue" type="Label" parent="."]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 27.0
+offset_right = 165.0
+offset_bottom = 73.0
+text = "0"
+
+[node name="Close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 287.0
+offset_top = 28.0
+offset_right = 365.0
+offset_bottom = 82.0
+text = "Close"

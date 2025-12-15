@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://ct7glld36ii75"]
+
+[ext_resource type="Script" uid="uid://0nrr2tgwqfny" path="res://items/pizza/pizza.gd" id="1_flmln"]
+[ext_resource type="SpriteFrames" uid="uid://gc12hjstptyp" path="res://items/pizza/pizza_frames.tres" id="2_i4eum"]
+[ext_resource type="Script" uid="uid://dxcsen0caq78v" path="res://interactable.gd" id="3_6kg8p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i4eum"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6kg8p"]
+
+[node name="Pizza" type="Node2D"]
+script = ExtResource("1_flmln")
+metadata/_custom_type_script = "uid://0nrr2tgwqfny"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_i4eum")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_i4eum")
+
+[node name="Interactable" type="Node2D" parent="."]
+script = ExtResource("3_6kg8p")
+metadata/_custom_type_script = "uid://dxcsen0caq78v"
+
+[node name="Area2D" type="Area2D" parent="Interactable"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Area2D"]
+shape = SubResource("CircleShape2D_6kg8p")

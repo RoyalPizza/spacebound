@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://c30wrugkfvw3f"]
+
+[ext_resource type="Script" uid="uid://do6mpomcap0l2" path="res://test/ui_tester_control.gd" id="1_6vxb5"]
+
+[node name="UITesterControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6vxb5")
+metadata/_custom_type_script = "uid://do6mpomcap0l2"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Interact" type="Button" parent="."]
+layout_mode = 0
+offset_left = 971.0
+offset_top = 528.0
+offset_right = 1097.0
+offset_bottom = 582.0
+text = "Interact"
+
+[node name="Interact2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 525.0
+offset_right = 930.0
+offset_bottom = 579.0
+text = "Interact 2"
