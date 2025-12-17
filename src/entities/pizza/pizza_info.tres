@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemInfo" load_steps=3 format=3 uid="uid://bvsm7bvg73rlr"]
+
+[ext_resource type="Texture2D" uid="uid://dp16vp3odrrbd" path="res://entities/pizza/pizza_icon.tres" id="1_66o4p"]
+[ext_resource type="Script" uid="uid://cnlcmsr6gjxj" path="res://entities/entity_info.gd" id="2_q1ob1"]
+
+[resource]
+script = ExtResource("2_q1ob1")
+icon = ExtResource("1_66o4p")
+name = "Pizza"
+description = "Sauce. Cheese. Pinapple."
+value = 56
+metadata/_custom_type_script = "uid://cnlcmsr6gjxj"

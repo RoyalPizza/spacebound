@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemDB" load_steps=4 format=3 uid="uid://chsgmpki2wr0l"]
+
+[ext_resource type="Script" uid="uid://cnlcmsr6gjxj" path="res://entities/entity_info.gd" id="1_0cu6o"]
+[ext_resource type="Script" uid="uid://dlmurr5kyytc4" path="res://entities/entity_db.gd" id="1_gqliq"]
+[ext_resource type="Resource" uid="uid://bvsm7bvg73rlr" path="res://entities/pizza/pizza_info.tres" id="2_wbn58"]
+
+[resource]
+script = ExtResource("1_gqliq")
+items = Array[ExtResource("1_0cu6o")]([ExtResource("2_wbn58")])

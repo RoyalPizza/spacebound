@@ -29,3 +29,10 @@ offset_top = 525.0
 offset_right = 930.0
 offset_bottom = 579.0
 text = "Interact 2"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 330.0
+offset_right = 749.0
+offset_bottom = 630.0

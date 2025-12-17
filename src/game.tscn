@@ -1,16 +1,17 @@
-[gd_scene load_steps=8 format=3 uid="uid://0phyndu5oquj"]
+[gd_scene load_steps=9 format=3 uid="uid://0phyndu5oquj"]
 
+[ext_resource type="PackedScene" uid="uid://ccyloswakrq5g" path="res://world/world_simple.tscn" id="1_eow3j"]
 [ext_resource type="Script" uid="uid://c1frdfjpfwtqb" path="res://camera/follow_camera.gd" id="1_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://5rpgjdkwstb3" path="res://player/player.tscn" id="2_fc0e3"]
-[ext_resource type="PackedScene" uid="uid://bdq4exest4r0l" path="res://world/world.tscn" id="3_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bw7r7rhjqx6rn" path="res://ui/hud.tscn" id="5_7jktm"]
 [ext_resource type="Script" uid="uid://deqdnqujwcgw0" path="res://ui/game_canvas_layer.gd" id="5_eow3j"]
+[ext_resource type="PackedScene" uid="uid://dw4tt3etakold" path="res://ui/hotbar_control.tscn" id="5_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://ckdo31baqsl6l" path="res://ui/action_control.tscn" id="5_ryrav"]
 [ext_resource type="AudioStream" uid="uid://dy73kujebo8d3" path="res://audio/beach.ogg" id="7_eow3j"]
 
 [node name="game" type="Node"]
 
-[node name="world" parent="." instance=ExtResource("3_7jktm")]
+[node name="world2" parent="." instance=ExtResource("1_eow3j")]
 
 [node name="player" parent="." instance=ExtResource("2_fc0e3")]
 position = Vector2(153, 160)
@@ -24,6 +25,8 @@ metadata/_custom_type_script = "uid://c1frdfjpfwtqb"
 [node name="HUDCanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="HUD" parent="HUDCanvasLayer" instance=ExtResource("5_7jktm")]
+
+[node name="HotbarControl" parent="HUDCanvasLayer" instance=ExtResource("5_j5wjh")]
 
 [node name="GameCanvasLayer" type="CanvasLayer" parent="."]
 layer = 2

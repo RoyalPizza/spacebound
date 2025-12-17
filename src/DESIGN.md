@@ -133,3 +133,31 @@ Core systems I need to add to prototype
 - hotbar for tools
 - battle system
 - save system
+
+
+***Post talk with Tim***
+- Tim liked the idea of the tool system, and understands that its to limit the number of unique interactions.
+- Time also liked the idea of the new party system where you can add items to your party. We both kinda agreed that the point system would be cool, but there would be an issue with unlimited slots. Because it really depends on how the party deals damage.
+- For now, all the rest of the systems can be built then we will have to prototype the battle system to see what is best.
+- Tim talked about this item world system, and I think that is interesting. As a way of upgrading systems. This is where prototyping will go a long way.
+- For now, these are the things that we know can be developed.
+	- the hotbar system. Tim likes this idea and it makes sense. So that tools and consumables can be saved.
+	- updated inventory system to seperate tools, party, and items. As of right now, the idea is that the bag holds everything.
+- list of ideas we may try
+	- bag has a portal world (where you can enter your bag)
+	- dungeon style dimmension to battle and get high level stuff
+	- some sort of device in towns to upgrade the level of the town (increasing difficulty too)
+
+
+There is something that needs design thought. And that is the giving and using of items. In the new system we are basically saying "using a tool on an item" and you could do default text like "you used TOOL on item". And then after that there would be a custom dialogue. This means that we need to pass the dialogue control in the use item down, because the UI will be doing the dialogue creation.
+
+So the issue with this default text, is that... it doesnt know what the interactables are because its a signal that gets emitted. This means that the using of a tool never knows what item its used on. The interactor decides that.
+
+Should tools be a seperate item from enum? or everything just be an item....
+
+So I need to think through the using of items.
+Only tools can actually be used ON items. But you can "use" an item, in front of another "item". For example:
+	- you used SOAP on the HOBO (tool)
+	- you ate PIZZA in front of the HOBO (used item)
+As of right now, using an item presumes its going to be "eaten" but I wanted to leave it as used incase I end up wanting to do something custom. 
+The first is easy because I can just pass the enum of what item I am trying to use to the instantiated object. The second is harder because I cannot run code because there is no instantiated pizza when you are using something from inventory. This is kinda of why I seperated tools to begin with though. because I dont want custom dialogue for the item being used. But I do want the receiver to be able to detect it. Like eating a pizza in front of the hobo maybe makes him hungry.

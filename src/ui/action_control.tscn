@@ -53,14 +53,6 @@ offset_right = 144.0
 offset_bottom = 169.0
 text = "Check"
 
-[node name="Take" type="Button" parent="ActionPanel"]
-layout_mode = 0
-offset_left = 44.0
-offset_top = 198.0
-offset_right = 144.0
-offset_bottom = 252.0
-text = "Take"
-
 [node name="Fight" type="Button" parent="ActionPanel"]
 layout_mode = 0
 offset_left = 44.0

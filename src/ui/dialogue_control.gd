@@ -1,7 +1,7 @@
 class_name DialogueControl
 extends Control
 
-signal text_finished(option)
+signal _text_finished(option)
 
 @onready var label: Label = $Label
 @onready var hcontainer: HBoxContainer = $HBoxContainer
@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 				flasher.visible = !flasher.visible
 				typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
 			if Input.is_action_just_pressed("ui_accept"):
-				text_finished.emit("ok")
+				_text_finished.emit("ok")
 
 func show_text(text: String) -> void:
 	typewriter_full_text = text
@@ -68,8 +68,26 @@ func show_text(text: String) -> void:
 		hcontainer.remove_child(child)
 		child.queue_free()
 	show()
+	await _text_finished
 
-func show_text_with_options(text: String, options: Array[String]) -> void:
+func add_text(text: String) -> void:
+	typewriter_full_text += text
+	typewriter_character_time = typewriter_speed
+	#typewriter_character_index = 1
+	typewriter_character_length += text.length()
+	typewriter_options_shown = false
+	typewriter_options.clear()
+	typewriter_options_buttons.clear()
+	flasher.visible = false
+	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
+	for child in hcontainer.get_children():
+		hcontainer.remove_child(child)
+		child.queue_free()
+	show()
+	await _text_finished
+
+
+func show_text_with_options(text: String, options: Array[String]) -> String:
 	typewriter_full_text = text
 	typewriter_character_time = typewriter_speed
 	typewriter_character_index = 1
@@ -83,11 +101,13 @@ func show_text_with_options(text: String, options: Array[String]) -> void:
 		hcontainer.remove_child(child)
 		child.queue_free()
 	show()
+	var result = await _text_finished
+	return result
 
 func option_pressed(option: String) -> void:
-	text_finished.emit(option)
+	_text_finished.emit(option)
 
-func close() -> void:
+func finish_dialogue() -> void:
 	queue_free()
 
 func set_typewriter_speed(value: float) -> void:
@@ -95,3 +115,18 @@ func set_typewriter_speed(value: float) -> void:
 
 func reset_typewriter_speed() -> void:
 	typewriter_speed = DEFAULT_TYPEWRITER_SPEED
+
+func hide_text() -> void:
+	typewriter_full_text = ""
+	typewriter_character_time = typewriter_speed
+	typewriter_character_index = 0
+	typewriter_character_length = 0
+	typewriter_options_shown = false
+	typewriter_options.clear()
+	typewriter_options_buttons.clear()
+	flasher.visible = false
+	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
+	for child in hcontainer.get_children():
+		hcontainer.remove_child(child)
+		child.queue_free()
+	hide()

@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=4 uid="uid://bdq4exest4r0l"]
 
 [ext_resource type="TileSet" uid="uid://b263ox8suf2jw" path="res://world/world_tileset.tres" id="1_6xmxd"]
-[ext_resource type="PackedScene" uid="uid://ct7glld36ii75" path="res://items/pizza/pizza.tscn" id="2_tcf2h"]
-[ext_resource type="PackedScene" uid="uid://dqqu6fsnhgvi2" path="res://items/special_pizza/special_pizza.tscn" id="3_4717r"]
-[ext_resource type="PackedScene" uid="uid://mryh4ow7cl11" path="res://items/trashcan/trashcan.tscn" id="4_h5o24"]
-[ext_resource type="PackedScene" uid="uid://bw4sm574rqdn" path="res://items/kevin/kevin.tscn" id="5_mmdvd"]
-[ext_resource type="PackedScene" uid="uid://qhiakisp5qen" path="res://items/poop/poop.tscn" id="6_fn3g3"]
-[ext_resource type="PackedScene" uid="uid://ceqw52iti6ml0" path="res://items/heather/heather.tscn" id="7_ai45w"]
-[ext_resource type="PackedScene" uid="uid://curuhxqij47u5" path="res://items/rat/rat.tscn" id="8_4papg"]
-[ext_resource type="PackedScene" uid="uid://ciisyg1wy6c06" path="res://items/justin/justin.tscn" id="9_4papg"]
+[ext_resource type="PackedScene" uid="uid://ct7glld36ii75" path="res://entities/pizza/pizza.tscn" id="2_tcf2h"]
+[ext_resource type="PackedScene" uid="uid://dqqu6fsnhgvi2" path="res://entities/special_pizza/special_pizza.tscn" id="3_4717r"]
+[ext_resource type="PackedScene" uid="uid://mryh4ow7cl11" path="res://entities/trashcan/trashcan.tscn" id="4_h5o24"]
+[ext_resource type="PackedScene" uid="uid://bw4sm574rqdn" path="res://entities/kevin/kevin.tscn" id="5_mmdvd"]
+[ext_resource type="PackedScene" uid="uid://qhiakisp5qen" path="res://entities/pile/pile.tscn" id="6_fn3g3"]
+[ext_resource type="PackedScene" uid="uid://ceqw52iti6ml0" path="res://entities/heather/heather.tscn" id="7_ai45w"]
+[ext_resource type="PackedScene" uid="uid://curuhxqij47u5" path="res://entities/rat/rat.tscn" id="8_4papg"]
+[ext_resource type="PackedScene" uid="uid://ciisyg1wy6c06" path="res://entities/justin/justin.tscn" id="9_4papg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xmxd"]
 size = Vector2(400, 20)

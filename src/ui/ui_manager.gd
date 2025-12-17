@@ -16,7 +16,9 @@ func _process(delta: float) -> void:
 	pass
 
 func show_simple_dialogue(text: String) -> void:
-	pass
+	var dialogue: DialogueControl = create_dialogue()
+	await dialogue.show_text(text)
+	dialogue.finish_dialogue()
 
 func create_dialogue() -> DialogueControl:
 	quick_workaround()

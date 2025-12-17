@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://ciisyg1wy6c06"]
+
+[ext_resource type="Script" uid="uid://dpwu2buhko222" path="res://entities/justin/justin.gd" id="1_syjcj"]
+[ext_resource type="SpriteFrames" uid="uid://c2uvcph0ljfls" path="res://entities/justin/justin_frames.tres" id="2_syjcj"]
+[ext_resource type="Script" uid="uid://dxcsen0caq78v" path="res://interactable.gd" id="3_vtllp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i4eum"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6kg8p"]
+
+[node name="Justin" type="Node2D"]
+script = ExtResource("1_syjcj")
+metadata/_custom_type_script = "uid://dpwu2buhko222"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_syjcj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_i4eum")
+
+[node name="Interactable" type="Node2D" parent="."]
+script = ExtResource("3_vtllp")
+metadata/_custom_type_script = "uid://dxcsen0caq78v"
+
+[node name="Area2D" type="Area2D" parent="Interactable"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Area2D"]
+shape = SubResource("CircleShape2D_6kg8p")

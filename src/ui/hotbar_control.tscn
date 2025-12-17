@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw4tt3etakold"]
+
+[ext_resource type="Script" uid="uid://ighltcr0ou40" path="res://ui/hotbar_control.gd" id="1_hkx0u"]
+
+[node name="HotbarControl" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hkx0u")
+metadata/_custom_type_script = "uid://ighltcr0ou40"

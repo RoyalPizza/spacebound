@@ -3,17 +3,15 @@ extends Control
 
 signal on_talk
 signal on_check
-signal on_take
 signal on_fight
-signal on_use_item(item: GameKeys.Item)
-signal on_equip_item(item: GameKeys.Item)
-signal on_give_item(item: GameKeys.Item)
-signal on_drop_item(item: GameKeys.Item)
+signal on_use_tool(item: GameKeys.EntityEnum, dialogue_control: DialogueControl)
+signal on_equip_item(item: GameKeys.EntityEnum)
+signal on_give_item(item: GameKeys.EntityEnum)
+signal on_drop_item(item: GameKeys.EntityEnum)
 
 @onready var action_panel: Control = $ActionPanel
 @onready var talk_button: Button = $ActionPanel/Talk
 @onready var check_button: Button = $ActionPanel/Check
-@onready var take_button: Button = $ActionPanel/Take
 @onready var fight_button: Button = $ActionPanel/Fight
 @onready var bag_button: Button = $ActionPanel/Bag
 @onready var cancel_button: Button = $ActionPanel/Cancel
@@ -26,22 +24,18 @@ signal on_drop_item(item: GameKeys.Item)
 @onready var cancel_bag_button: Button = $BagPanel/Cancel
 @onready var items_itemlist: ItemList = $BagPanel/ItemList
 
-var interactor: Interactor
-
 func _enter_tree() -> void:
 	GameServices.register(GameKeys.Service.ActionControl, self)
 
 func _ready() -> void:
-	interactor = GameServices.get_service(GameKeys.Service.Interactor)
 	
 	hidden.connect(_on_hidden)
 	talk_button.pressed.connect(_on_talk_pressed)
 	check_button.pressed.connect(_on_check_pressed)
-	take_button.pressed.connect(_on_take_pressed)
 	fight_button.pressed.connect(_on_fight_pressed)
 	bag_button.pressed.connect(_on_bag_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
-	use_button.pressed.connect(_on_use_item_pressed)
+	use_button.pressed.connect(_on_use_tool_pressed)
 	equip_button.pressed.connect(_on_equip_item_pressed)
 	give_button.pressed.connect(_on_give_item_pressed)
 	drop_button.pressed.connect(_on_drop_item_pressed)
@@ -60,10 +54,6 @@ func _on_check_pressed() -> void:
 	hide()
 	on_check.emit()
 
-func _on_take_pressed() -> void:
-	hide()
-	on_take.emit()
-
 func _on_fight_pressed() -> void:
 	hide()
 	on_fight.emit()
@@ -75,28 +65,30 @@ func _on_bag_pressed() -> void:
 func _on_cancel_pressed() -> void:
 	hide()
 
-func _on_use_item_pressed() -> void:
+func _on_use_tool_pressed() -> void:
 	hide()
-	var selected_index:= items_itemlist.get_selected_items()[0]
-	var item: GameKeys.Item = items_itemlist.get_item_metadata(selected_index) as GameKeys.Item
-	on_use_item.emit(item)
+	var selected_index := items_itemlist.get_selected_items()[0]
+	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
+	var dialgoue_control: DialogueControl = UI.create_dialogue()
+	await dialgoue_control.show_text("You used TOOL on TARGET")
+	#on_use_item.emit(item, dialgoue_control)
 
 func _on_equip_item_pressed() -> void:
 	hide()
-	var selected_index:= items_itemlist.get_selected_items()[0]
-	var item: GameKeys.Item = items_itemlist.get_item_metadata(selected_index) as GameKeys.Item
+	var selected_index := items_itemlist.get_selected_items()[0]
+	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
 	on_equip_item.emit(item)
 
 func _on_give_item_pressed() -> void:
 	hide()
-	var selected_index:= items_itemlist.get_selected_items()[0]
-	var item: GameKeys.Item = items_itemlist.get_item_metadata(selected_index) as GameKeys.Item
+	var selected_index := items_itemlist.get_selected_items()[0]
+	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
 	on_give_item.emit(item)
 
 func _on_drop_item_pressed() -> void:
 	hide()
-	var selected_index:= items_itemlist.get_selected_items()[0]
-	var item: GameKeys.Item = items_itemlist.get_item_metadata(selected_index) as GameKeys.Item
+	var selected_index := items_itemlist.get_selected_items()[0]
+	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
 	on_drop_item.emit(item)
 
 func _on_cancel_bag_pressed() -> void:
@@ -126,6 +118,7 @@ func _on_hidden() -> void:
 	bag_panel.visible = false
 
 func _populate_bag() -> void:
+	print("3")
 	items_itemlist.clear()
 	for item_key in Inventory.items_amount.keys():
 		var amount: int = Inventory.get_item_amount(item_key)
@@ -133,7 +126,8 @@ func _populate_bag() -> void:
 		var description: String = Inventory.get_item_description(item_key)
 
 		if amount > 0:
+			print("1")
 			var index := items_itemlist.add_item("%s: %d" % [name, amount])
 			items_itemlist.set_item_metadata(index, item_key)
-			#TODO: add meta data that is the item_key
-			#items_itemlist.add_item("%s: %d" % [name, amount])
+		else:
+			print(item_key)

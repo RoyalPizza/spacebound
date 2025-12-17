@@ -1,14 +1,14 @@
 [gd_scene load_steps=6 format=3 uid="uid://5rpgjdkwstb3"]
 
 [ext_resource type="Script" uid="uid://dgayqkhp7saut" path="res://player/player.gd" id="1_oul6g"]
-[ext_resource type="SpriteFrames" uid="uid://bkf5p3avbbnpn" path="res://items/kai/kai_frames.tres" id="2_rkbax"]
+[ext_resource type="SpriteFrames" uid="uid://bkf5p3avbbnpn" path="res://entities/kai/kai_frames.tres" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://cwacaijp1l2vh" path="res://player/interactor.gd" id="3_g1dw6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rkbax"]
 radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g1dw6"]
-radius = 8.0
+radius = 4.0
 
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_oul6g")
@@ -29,3 +29,9 @@ metadata/_custom_type_script = "uid://cwacaijp1l2vh"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor/Area2D"]
 shape = SubResource("CircleShape2D_g1dw6")
+
+[node name="RayCast2D" type="RayCast2D" parent="Interactor"]
+target_position = Vector2(0, 10)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
