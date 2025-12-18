@@ -4,15 +4,15 @@ extends Entity
 var talk_text: String = "Do you normally talk to your food?"
 var check_text: String = "Looks tasty! I should take it."
 
-func _on_interact_talk() -> void:
+func interact_talk() -> void:
     await UI.show_simple_dialogue(talk_text)
 
-func _on_interact_check() -> void:
+func interact_check() -> void:
     await UI.show_simple_dialogue(check_text)
     Inventory.modify_items(GameKeys.EntityEnum.Pizza, 1)
     queue_free()
 
-func _on_use_tool(item: GameKeys.EntityEnum, dialogue_control: DialogueControl) -> void:
+func interact_use_tool(item: GameKeys.EntityEnum, dialogue_control: DialogueControl) -> void:
     # if this is not a tool, return now
     if item < GameKeys.MIN_TOOL_ID:
         return

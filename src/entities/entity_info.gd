@@ -6,4 +6,7 @@ extends Resource
 @export var icon: Texture
 @export var name: String
 @export var description: String
-@export var value: int
+@export var value: int = 1
+
+func is_tool() -> bool:
+	return id >= GameKeys.MIN_TOOL_ID

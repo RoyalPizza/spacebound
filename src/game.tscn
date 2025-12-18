@@ -15,6 +15,13 @@
 
 [node name="player" parent="." instance=ExtResource("2_fc0e3")]
 position = Vector2(153, 160)
+talk_text = null
+check_text = null
+fight_text = null
+use_item_text = null
+equip_item_text = null
+give_item_text = null
+drop_item_text = null
 
 [node name="FollowCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
 zoom = Vector2(4, 4)

@@ -10,9 +10,6 @@ const _DEFAULT_USE_ITEM_TEXT: String = "Default Use Item Text"
 @export var entity_info: EntityInfo
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-func is_tool() -> bool:
-    return false
-
 func _ready() -> void:
     pass
 
@@ -34,3 +31,12 @@ func get_entity_id() -> GameKeys.EntityEnum:
 
 func get_entity_name() -> String:
     return entity_info.name
+
+func get_entity_path() -> String:
+    # this will return the path to the entity from the world scene down. (ex. world/items/pizza5)
+    var scene_root = self
+    var path: NodePath
+    while scene_root.get_owner():
+        scene_root = scene_root.get_owner()
+    path = scene_root.get_path_to(self)
+    return str(path)

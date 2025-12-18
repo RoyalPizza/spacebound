@@ -17,6 +17,9 @@ func _ready() -> void:
 	interactor_area.body_entered.connect(_on_body_entered)
 	interactor_area.body_exited.connect(_on_body_exited)
 
+func _process(delta: float) -> void:
+	pass
+
 func _physics_process(delta: float) -> void:
 	if interactor_raycast.is_colliding():
 		var raycast_collider = interactor_raycast.get_collider()
@@ -41,3 +44,22 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_body_exited(body: Node2D) -> void:
 	pass
+
+func update_direction(direction: GameKeys.Direction) -> void:
+	match direction:
+		GameKeys.Direction.S:
+			interactor_raycast.rotation_degrees = 0
+		GameKeys.Direction.SW:
+			interactor_raycast.rotation_degrees = 45
+		GameKeys.Direction.W:
+			interactor_raycast.rotation_degrees = 90
+		GameKeys.Direction.NW:
+			interactor_raycast.rotation_degrees = 135
+		GameKeys.Direction.N:
+			interactor_raycast.rotation_degrees = 180
+		GameKeys.Direction.NE:
+			interactor_raycast.rotation_degrees = 225
+		GameKeys.Direction.E:
+			interactor_raycast.rotation_degrees = 270
+		GameKeys.Direction.SE:
+			interactor_raycast.rotation_degrees = 315
