@@ -18,11 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 Inventory="*res://managers/inventory_manager.gd"
-UI="*res://ui/ui_manager.gd"
-GameServices="*res://managers/game_services_manager.gd"
-GameKeys="*res://managers/game_keys_manager.gd"
 Quest="*res://managers/quest_manager.gd"
-EntityDb="*res://entities/entity_db.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
 
 [gui]
 

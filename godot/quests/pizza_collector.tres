@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="QuestInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_info.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = 0
+name = "Special Pizza Collector"
+description = "Collected all the super secret pizzas!"

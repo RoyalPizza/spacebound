@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://b263ox8suf2jw" path="res://world/world_tileset.tres" id="1_6xmxd"]
 [ext_resource type="PackedScene" uid="uid://ct7glld36ii75" path="res://entities/pizza/pizza.tscn" id="2_tcf2h"]
-[ext_resource type="PackedScene" uid="uid://dqqu6fsnhgvi2" path="res://entities/special_pizza/special_pizza.tscn" id="3_4717r"]
+[ext_resource type="PackedScene" uid="uid://dqqu6fsnhgvi2" path="res://entities/special-pizza/special_pizza.tscn" id="3_4717r"]
 [ext_resource type="PackedScene" uid="uid://mryh4ow7cl11" path="res://entities/trashcan/trashcan.tscn" id="4_h5o24"]
 [ext_resource type="PackedScene" uid="uid://bw4sm574rqdn" path="res://entities/kevin/kevin.tscn" id="5_mmdvd"]
 [ext_resource type="PackedScene" uid="uid://qhiakisp5qen" path="res://entities/pile/pile.tscn" id="6_fn3g3"]

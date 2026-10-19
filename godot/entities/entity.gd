@@ -1,42 +1,56 @@
-## The base type of all items, characters, etc... in the game.
 class_name Entity
 extends Node2D
+## Base for everything the player can act on. Each entity script overrides the interact_
+## methods it responds to. The rest fall back to the default text here.
 
-const _DEFAULT_TALK_TEXT: String = "Default Talk Text"
-const _DEFAULT_CHECK_TEXT: String = "Default Check Text"
-const _DEFAULT_FIGHT_TEXT: String = "Fight Not Programmed"
-const _DEFAULT_USE_ITEM_TEXT: String = "Default Use Item Text"
 
+const DEFAULT_TALK_TEXT: String = "Default Talk Text"
+const DEFAULT_CHECK_TEXT: String = "Default Check Text"
+const DEFAULT_FIGHT_TEXT: String = "Fight Not Programmed"
+const DEFAULT_USE_TOOL_TEXT: String = "Default Use Tool Text"
+const DEFAULT_GIVE_TEXT: String = "They don't want it."
+
+## What this entity is.
 @export var entity_info: EntityInfo
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 func _ready() -> void:
-    pass
+	assert(entity_info != null, "%s needs entity_info" % name)
 
-func interact_talk() -> void:
-    await UI.show_simple_dialogue(_DEFAULT_TALK_TEXT)
 
-func interact_check() -> void:
-    await UI.show_simple_dialogue(_DEFAULT_CHECK_TEXT)
+## Called when the player talks to this entity.
+func interact_talk(dialogue: DialogueControl) -> void:
+	dialogue.queue_line(DEFAULT_TALK_TEXT)
 
-func interact_fight() -> void:
-    await UI.show_simple_dialogue(_DEFAULT_FIGHT_TEXT)
 
-func interact_use_tool(item: GameKeys.EntityEnum, dialgoue_control: DialogueControl) -> void:
-    await dialgoue_control.show_text(_DEFAULT_USE_ITEM_TEXT)
-    dialgoue_control.finish_dialogue()
+## Called when the player checks this entity.
+func interact_check(dialogue: DialogueControl) -> void:
+	dialogue.queue_line(DEFAULT_CHECK_TEXT)
 
-func get_entity_id() -> GameKeys.EntityEnum:
-    return entity_info.id
 
+## Called when the player fights this entity.
+func interact_fight(dialogue: DialogueControl) -> void:
+	dialogue.queue_line(DEFAULT_FIGHT_TEXT)
+
+
+## Called when the player uses [param tool_info] on this entity.
+func interact_use_tool(_tool_info: EntityInfo, dialogue: DialogueControl) -> void:
+	dialogue.queue_line(DEFAULT_USE_TOOL_TEXT)
+
+
+## Called when the player gives [param item] to this entity.
+func interact_give(_item: EntityInfo, dialogue: DialogueControl) -> void:
+	dialogue.queue_line(DEFAULT_GIVE_TEXT)
+
+
+## Returns this entity's display name.
 func get_entity_name() -> String:
-    return entity_info.name
+	return entity_info.name
 
+
+## Returns the path from the scene root down to this entity, e.g. "Items/pizza5".
 func get_entity_path() -> String:
-    # this will return the path to the entity from the world scene down. (ex. world/items/pizza5)
-    var scene_root = self
-    var path: NodePath
-    while scene_root.get_owner():
-        scene_root = scene_root.get_owner()
-    path = scene_root.get_path_to(self)
-    return str(path)
+	var scene_root: Node = self
+	while scene_root.owner != null:
+		scene_root = scene_root.owner
+	return str(scene_root.get_path_to(self))

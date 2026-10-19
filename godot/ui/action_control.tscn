@@ -37,7 +37,8 @@ patch_margin_top = 1
 patch_margin_right = 1
 patch_margin_bottom = 1
 
-[node name="Talk" type="Button" parent="ActionPanel"]
+[node name="TalkButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 44.0
 offset_top = 41.0
@@ -45,7 +46,8 @@ offset_right = 144.0
 offset_bottom = 95.0
 text = "Talk"
 
-[node name="Check" type="Button" parent="ActionPanel"]
+[node name="CheckButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 44.0
 offset_top = 115.0
@@ -53,7 +55,8 @@ offset_right = 144.0
 offset_bottom = 169.0
 text = "Check"
 
-[node name="Fight" type="Button" parent="ActionPanel"]
+[node name="FightButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 44.0
 offset_top = 284.0
@@ -61,7 +64,8 @@ offset_right = 144.0
 offset_bottom = 338.0
 text = "Fight"
 
-[node name="Bag" type="Button" parent="ActionPanel"]
+[node name="BagButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 240.0
 offset_top = 44.0
@@ -69,7 +73,8 @@ offset_right = 340.0
 offset_bottom = 98.0
 text = "Bag"
 
-[node name="Cancel" type="Button" parent="ActionPanel"]
+[node name="CancelButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 257.0
 offset_top = 313.0
@@ -101,7 +106,8 @@ patch_margin_top = 1
 patch_margin_right = 1
 patch_margin_bottom = 1
 
-[node name="Use" type="Button" parent="BagPanel"]
+[node name="UseButton" type="Button" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 41.0
@@ -109,7 +115,8 @@ offset_right = 540.0
 offset_bottom = 95.0
 text = "Use"
 
-[node name="Equip" type="Button" parent="BagPanel"]
+[node name="EquipButton" type="Button" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 104.0
@@ -117,7 +124,8 @@ offset_right = 540.0
 offset_bottom = 158.0
 text = "Equip"
 
-[node name="Give" type="Button" parent="BagPanel"]
+[node name="GiveButton" type="Button" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 173.0
@@ -125,7 +133,8 @@ offset_right = 540.0
 offset_bottom = 227.0
 text = "Give"
 
-[node name="Drop" type="Button" parent="BagPanel"]
+[node name="DropButton" type="Button" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 239.0
@@ -134,7 +143,8 @@ offset_bottom = 293.0
 disabled = true
 text = "Drop"
 
-[node name="Cancel" type="Button" parent="BagPanel"]
+[node name="BagCancelButton" type="Button" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 440.0
 offset_top = 313.0
@@ -143,6 +153,7 @@ offset_bottom = 367.0
 text = "Cancel"
 
 [node name="ItemList" type="ItemList" parent="BagPanel"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 33.0
 offset_top = 46.0

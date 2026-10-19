@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EntityInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://cnlcmsr6gjxj" path="res://entities/entity_info.gd" id="1_info"]
+
+[resource]
+script = ExtResource("1_info")
+id = 3
+name = "Kevin"
+description = "Main supplier for McDonalds"

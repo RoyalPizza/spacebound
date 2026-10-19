@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpwu2buhko222" path="res://entities/justin/justin.gd" id="1_syjcj"]
 [ext_resource type="SpriteFrames" uid="uid://c2uvcph0ljfls" path="res://entities/justin/justin_frames.tres" id="2_syjcj"]
-[ext_resource type="Script" uid="uid://dxcsen0caq78v" path="res://interactable.gd" id="3_vtllp"]
+[ext_resource type="Resource" path="res://entities/justin/justin_info.tres" id="9_info"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i4eum"]
 radius = 6.0
@@ -11,6 +11,7 @@ radius = 6.0
 
 [node name="Justin" type="Node2D"]
 script = ExtResource("1_syjcj")
+entity_info = ExtResource("9_info")
 metadata/_custom_type_script = "uid://dpwu2buhko222"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -23,11 +24,9 @@ sprite_frames = ExtResource("2_syjcj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("CircleShape2D_i4eum")
 
-[node name="Interactable" type="Node2D" parent="."]
-script = ExtResource("3_vtllp")
-metadata/_custom_type_script = "uid://dxcsen0caq78v"
+[node name="InteractableArea2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
 
-[node name="Area2D" type="Area2D" parent="Interactable"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea2D"]
 shape = SubResource("CircleShape2D_6kg8p")

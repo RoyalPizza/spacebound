@@ -1,132 +1,156 @@
 class_name DialogueControl
 extends Control
+## Dialogue box with typewriter text and optional choices.
+##
+## Queue pages with [method queue_line] and [method queue_choice]. The box opens on its own,
+## shows the pages in order, and hides when the queue is empty.
 
-signal _text_finished(option)
 
-@onready var label: Label = $Label
-@onready var hcontainer: HBoxContainer = $HBoxContainer
-@onready var flasher: TextureRect = $TextureRect
+enum State {
+	CLOSED,
+	TYPING,
+	WAITING,
+	CHOOSING,
+}
 
-const DEFAULT_TYPEWRITER_SPEED = 0.01
-const DEFAULT_TYPEWRITER_FLASH_SPEED = 0.3
+const CHARACTER_TIME: float = 0.01
+const FLASH_TIME: float = 0.3
+const MAX_OPTIONS: int = 4
 
-var typewriter_speed: float = DEFAULT_TYPEWRITER_SPEED
-var typewriter_full_text: String
-var typewriter_character_time: float
-var typewriter_character_index: int
-var typewriter_character_length: int
-var typewriter_options_shown: bool
-var typewriter_options: Array[String]
-var typewriter_options_buttons: Array[Button]
-var typewriter_flash_time: float = DEFAULT_TYPEWRITER_FLASH_SPEED
+var _pages: Array[DialoguePage] = []
+var _page: DialoguePage
+var _state: State = State.CLOSED
+var _visible_characters: int = 0
+var _character_time_left: float = 0.0
+var _flash_time_left: float = 0.0
+var _page_started_frame: int = -1
+var _option_buttons: Array[Button] = []
+
+@onready var _label: Label = $Label
+@onready var _options: HBoxContainer = $HBoxContainer
+@onready var _flasher: TextureRect = $TextureRect
+
+
+func _ready() -> void:
+	for i: int in MAX_OPTIONS:
+		var button: Button = Button.new()
+		button.pressed.connect(_on_option_button_pressed.bind(i))
+		_options.add_child(button)
+		_option_buttons.append(button)
+	_close()
+
 
 func _process(delta: float) -> void:
-	if typewriter_character_index < typewriter_character_length:
-		if typewriter_character_time < 0:
-			typewriter_character_index += 1
-			typewriter_character_time = typewriter_speed
-			label.text = typewriter_full_text.substr(0, typewriter_character_index)
-		else:
-			typewriter_character_time -= delta
-		
-		if Input.is_action_just_pressed("ui_accept"):
-			# jump the length up and let the next character tick auto show the end
-			typewriter_character_index = typewriter_character_length - 1
+	match _state:
+		State.CLOSED:
+			if not _pages.is_empty():
+				_start_next_page()
+		State.TYPING:
+			_process_typing(delta)
+		State.WAITING:
+			_process_waiting(delta)
+		State.CHOOSING:
+			pass
+
+
+## Returns true while the box is showing or has pages waiting to show.
+func is_open() -> bool:
+	return _state != State.CLOSED or not _pages.is_empty()
+
+
+## Queues a page of text.
+func queue_line(text: String) -> void:
+	var page: DialoguePage = DialoguePage.new()
+	page.text = text
+	_pages.append(page)
+
+
+## Queues a page of text followed by [param options]. Calls [param on_chosen] with the pick.
+func queue_choice(text: String, options: Array[String], on_chosen: Callable) -> void:
+	assert(not options.is_empty() and options.size() <= MAX_OPTIONS, "Need 1 to 4 options")
+	var page: DialoguePage = DialoguePage.new()
+	page.text = text
+	page.options = options
+	page.on_chosen = on_chosen
+	_pages.append(page)
+
+
+func _start_next_page() -> void:
+	_page = _pages.pop_front()
+	_state = State.TYPING
+	_page_started_frame = Engine.get_process_frames()
+	_visible_characters = 0
+	_character_time_left = CHARACTER_TIME
+	_label.text = _page.text
+	_label.visible_characters = 0
+	_flasher.visible = false
+	for button: Button in _option_buttons:
+		button.visible = false
+	show()
+
+
+func _process_typing(delta: float) -> void:
+	var length: int = _page.text.length()
+	if _is_accept_just_pressed():
+		_visible_characters = length
 	else:
-		# if this is a dialogue with options, show options
-		if !typewriter_options.is_empty() && !typewriter_options_shown:
-			for child in hcontainer.get_children():
-				hcontainer.remove_child(child)
-				child.queue_free()
-			for option in typewriter_options:
-				var button: Button = Button.new()
-				button.text = option
-				button.pressed.connect(func(): option_pressed(option))
-				hcontainer.add_child(button)
-				typewriter_options_buttons.append(button)
-			typewriter_options_shown = true
-			typewriter_options_buttons[0].grab_focus() # use -1 for last
-		elif typewriter_options.is_empty():
-			typewriter_flash_time -= delta
-			if typewriter_flash_time < 0.0:
-				flasher.visible = !flasher.visible
-				typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
-			if Input.is_action_just_pressed("ui_accept"):
-				_text_finished.emit("ok")
+		_character_time_left -= delta
+		while _character_time_left <= 0.0 and _visible_characters < length:
+			_visible_characters += 1
+			_character_time_left += CHARACTER_TIME
+	_label.visible_characters = _visible_characters
 
-func show_text(text: String) -> void:
-	typewriter_full_text = text
-	typewriter_character_time = typewriter_speed
-	typewriter_character_index = 1
-	typewriter_character_length = text.length()
-	typewriter_options_shown = false
-	typewriter_options.clear()
-	typewriter_options_buttons.clear()
-	flasher.visible = false
-	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
-	for child in hcontainer.get_children():
-		hcontainer.remove_child(child)
-		child.queue_free()
-	show()
-	await _text_finished
+	if _visible_characters < length:
+		return
 
-func add_text(text: String) -> void:
-	typewriter_full_text += text
-	typewriter_character_time = typewriter_speed
-	#typewriter_character_index = 1
-	typewriter_character_length += text.length()
-	typewriter_options_shown = false
-	typewriter_options.clear()
-	typewriter_options_buttons.clear()
-	flasher.visible = false
-	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
-	for child in hcontainer.get_children():
-		hcontainer.remove_child(child)
-		child.queue_free()
-	show()
-	await _text_finished
+	if _page.options.is_empty():
+		_state = State.WAITING
+		_flash_time_left = FLASH_TIME
+		return
+
+	_state = State.CHOOSING
+	for i: int in _option_buttons.size():
+		var button: Button = _option_buttons[i]
+		button.visible = i < _page.options.size()
+		if button.visible:
+			button.text = _page.options[i]
+	_option_buttons[0].grab_focus()
 
 
-func show_text_with_options(text: String, options: Array[String]) -> String:
-	typewriter_full_text = text
-	typewriter_character_time = typewriter_speed
-	typewriter_character_index = 1
-	typewriter_character_length = text.length()
-	typewriter_options_shown = false
-	typewriter_options = options
-	typewriter_options_buttons.clear()
-	flasher.visible = false
-	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
-	for child in hcontainer.get_children():
-		hcontainer.remove_child(child)
-		child.queue_free()
-	show()
-	var result = await _text_finished
-	return result
+func _process_waiting(delta: float) -> void:
+	_flash_time_left -= delta
+	if _flash_time_left <= 0.0:
+		_flasher.visible = not _flasher.visible
+		_flash_time_left = FLASH_TIME
 
-func option_pressed(option: String) -> void:
-	_text_finished.emit(option)
+	if _is_accept_just_pressed():
+		_finish_page()
 
-func finish_dialogue() -> void:
-	queue_free()
 
-func set_typewriter_speed(value: float) -> void:
-	typewriter_speed = value
+func _finish_page() -> void:
+	if _pages.is_empty():
+		_close()
+	else:
+		_start_next_page()
 
-func reset_typewriter_speed() -> void:
-	typewriter_speed = DEFAULT_TYPEWRITER_SPEED
 
-func hide_text() -> void:
-	typewriter_full_text = ""
-	typewriter_character_time = typewriter_speed
-	typewriter_character_index = 0
-	typewriter_character_length = 0
-	typewriter_options_shown = false
-	typewriter_options.clear()
-	typewriter_options_buttons.clear()
-	flasher.visible = false
-	typewriter_flash_time = DEFAULT_TYPEWRITER_FLASH_SPEED
-	for child in hcontainer.get_children():
-		hcontainer.remove_child(child)
-		child.queue_free()
+func _close() -> void:
+	_page = null
+	_state = State.CLOSED
 	hide()
+
+
+## Ignores the accept press that opened or advanced to this page.
+func _is_accept_just_pressed() -> bool:
+	var is_new_press: bool = Engine.get_process_frames() != _page_started_frame
+	return is_new_press and Input.is_action_just_pressed("ui_accept")
+
+
+func _on_option_button_pressed(index: int) -> void:
+	if _state != State.CHOOSING:
+		return
+
+	var on_chosen: Callable = _page.on_chosen
+	var option: String = _page.options[index]
+	on_chosen.call(option)
+	_finish_page()

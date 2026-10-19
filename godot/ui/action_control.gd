@@ -1,133 +1,156 @@
 class_name ActionControl
 extends Control
+## Action menu (talk, check, fight, bag) and the bag menu (use, equip, give, drop).
 
-signal on_talk
-signal on_check
-signal on_fight
-signal on_use_tool(item: GameKeys.EntityEnum, dialogue_control: DialogueControl)
-signal on_equip_item(item: GameKeys.EntityEnum)
-signal on_give_item(item: GameKeys.EntityEnum)
-signal on_drop_item(item: GameKeys.EntityEnum)
 
-@onready var action_panel: Control = $ActionPanel
-@onready var talk_button: Button = $ActionPanel/Talk
-@onready var check_button: Button = $ActionPanel/Check
-@onready var fight_button: Button = $ActionPanel/Fight
-@onready var bag_button: Button = $ActionPanel/Bag
-@onready var cancel_button: Button = $ActionPanel/Cancel
+## Emitted when the player picks Talk.
+signal talk_selected
+## Emitted when the player picks Check.
+signal check_selected
+## Emitted when the player picks Fight.
+signal fight_selected
+## Emitted when the player uses [param item] from the bag.
+signal item_used(item: EntityInfo)
+## Emitted when the player equips [param item] from the bag.
+signal item_equipped(item: EntityInfo)
+## Emitted when the player gives [param item] from the bag.
+signal item_given(item: EntityInfo)
+## Emitted when the player drops [param item] from the bag.
+signal item_dropped(item: EntityInfo)
 
-@onready var bag_panel: Control = $BagPanel
-@onready var use_button: Button = $BagPanel/Use
-@onready var equip_button: Button = $BagPanel/Equip
-@onready var give_button: Button = $BagPanel/Give
-@onready var drop_button: Button = $BagPanel/Drop
-@onready var cancel_bag_button: Button = $BagPanel/Cancel
-@onready var items_itemlist: ItemList = $BagPanel/ItemList
+@onready var _action_panel: Control = $ActionPanel
+@onready var _talk_button: Button = %TalkButton
+@onready var _check_button: Button = %CheckButton
+@onready var _fight_button: Button = %FightButton
+@onready var _bag_button: Button = %BagButton
+@onready var _cancel_button: Button = %CancelButton
+@onready var _bag_panel: Control = $BagPanel
+@onready var _use_button: Button = %UseButton
+@onready var _equip_button: Button = %EquipButton
+@onready var _give_button: Button = %GiveButton
+@onready var _drop_button: Button = %DropButton
+@onready var _bag_cancel_button: Button = %BagCancelButton
+@onready var _item_list: ItemList = %ItemList
 
-func _enter_tree() -> void:
-	GameServices.register(GameKeys.Service.ActionControl, self)
 
 func _ready() -> void:
-	
-	hidden.connect(_on_hidden)
-	talk_button.pressed.connect(_on_talk_pressed)
-	check_button.pressed.connect(_on_check_pressed)
-	fight_button.pressed.connect(_on_fight_pressed)
-	bag_button.pressed.connect(_on_bag_pressed)
-	cancel_button.pressed.connect(_on_cancel_pressed)
-	use_button.pressed.connect(_on_use_tool_pressed)
-	equip_button.pressed.connect(_on_equip_item_pressed)
-	give_button.pressed.connect(_on_give_item_pressed)
-	drop_button.pressed.connect(_on_drop_item_pressed)
-	cancel_bag_button.pressed.connect(_on_cancel_bag_pressed)
-	hide()
+	_talk_button.pressed.connect(_on_talk_button_pressed)
+	_check_button.pressed.connect(_on_check_button_pressed)
+	_fight_button.pressed.connect(_on_fight_button_pressed)
+	_bag_button.pressed.connect(_on_bag_button_pressed)
+	_cancel_button.pressed.connect(_on_cancel_button_pressed)
+	_use_button.pressed.connect(_on_use_button_pressed)
+	_equip_button.pressed.connect(_on_equip_button_pressed)
+	_give_button.pressed.connect(_on_give_button_pressed)
+	_drop_button.pressed.connect(_on_drop_button_pressed)
+	_bag_cancel_button.pressed.connect(_on_bag_cancel_button_pressed)
+	close()
 
-func _process(delta: float) -> void:
-	if !visible:
-		return
 
-func _on_talk_pressed() -> void:
-	hide()
-	on_talk.emit()
-
-func _on_check_pressed() -> void:
-	hide()
-	on_check.emit()
-
-func _on_fight_pressed() -> void:
-	hide()
-	on_fight.emit()
-
-func _on_bag_pressed() -> void:
-	hide()
-	show_bag_panel()
-
-func _on_cancel_pressed() -> void:
-	hide()
-
-func _on_use_tool_pressed() -> void:
-	hide()
-	var selected_index := items_itemlist.get_selected_items()[0]
-	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
-	var dialgoue_control: DialogueControl = UI.create_dialogue()
-	await dialgoue_control.show_text("You used TOOL on TARGET")
-	#on_use_item.emit(item, dialgoue_control)
-
-func _on_equip_item_pressed() -> void:
-	hide()
-	var selected_index := items_itemlist.get_selected_items()[0]
-	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
-	on_equip_item.emit(item)
-
-func _on_give_item_pressed() -> void:
-	hide()
-	var selected_index := items_itemlist.get_selected_items()[0]
-	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
-	on_give_item.emit(item)
-
-func _on_drop_item_pressed() -> void:
-	hide()
-	var selected_index := items_itemlist.get_selected_items()[0]
-	var item: GameKeys.EntityEnum = items_itemlist.get_item_metadata(selected_index) as GameKeys.EntityEnum
-	on_drop_item.emit(item)
-
-func _on_cancel_bag_pressed() -> void:
-	show_action_panel()
-
-func show_action_panel() -> void:
-	action_panel.process_mode = Node.PROCESS_MODE_ALWAYS
-	action_panel.visible = true
-	bag_panel.process_mode = Node.PROCESS_MODE_DISABLED
-	bag_panel.visible = false
+## Shows the action menu.
+func open() -> void:
+	_set_panel_active(_action_panel, true)
+	_set_panel_active(_bag_panel, false)
 	show()
-	talk_button.grab_focus()
+	_talk_button.grab_focus()
 
-func show_bag_panel() -> void:
-	action_panel.process_mode = Node.PROCESS_MODE_DISABLED
-	action_panel.visible = true
-	bag_panel.process_mode = Node.PROCESS_MODE_ALWAYS
-	bag_panel.visible = true
+
+## Hides both menus.
+func close() -> void:
+	_set_panel_active(_action_panel, false)
+	_set_panel_active(_bag_panel, false)
+	hide()
+
+
+func _open_bag() -> void:
+	_set_panel_active(_action_panel, false)
+	_action_panel.visible = true
+	_set_panel_active(_bag_panel, true)
 	_populate_bag()
 	show()
-	cancel_bag_button.grab_focus()
+	_bag_cancel_button.grab_focus()
 
-func _on_hidden() -> void:
-	action_panel.process_mode = Node.PROCESS_MODE_DISABLED
-	action_panel.visible = false
-	bag_panel.process_mode = Node.PROCESS_MODE_DISABLED
-	bag_panel.visible = false
+
+func _set_panel_active(panel: Control, is_active: bool) -> void:
+	panel.visible = is_active
+	panel.process_mode = Node.PROCESS_MODE_ALWAYS if is_active else Node.PROCESS_MODE_DISABLED
+
 
 func _populate_bag() -> void:
-	print("3")
-	items_itemlist.clear()
-	for item_key in Inventory.items_amount.keys():
-		var amount: int = Inventory.get_item_amount(item_key)
-		var name: String = Inventory.get_item_name(item_key)
-		var description: String = Inventory.get_item_description(item_key)
+	_item_list.clear()
+	for item: EntityInfo in Inventory.get_items():
+		var index: int = _item_list.add_item("%s: %d" % [item.name, Inventory.get_amount(item)])
+		_item_list.set_item_metadata(index, item)
 
-		if amount > 0:
-			print("1")
-			var index := items_itemlist.add_item("%s: %d" % [name, amount])
-			items_itemlist.set_item_metadata(index, item_key)
-		else:
-			print(item_key)
+
+## Returns the selected bag item, or null if nothing is selected.
+func _get_selected_item() -> EntityInfo:
+	var selected: PackedInt32Array = _item_list.get_selected_items()
+	if selected.is_empty():
+		return null
+
+	var item: EntityInfo = _item_list.get_item_metadata(selected[0])
+	return item
+
+
+func _on_talk_button_pressed() -> void:
+	close()
+	talk_selected.emit()
+
+
+func _on_check_button_pressed() -> void:
+	close()
+	check_selected.emit()
+
+
+func _on_fight_button_pressed() -> void:
+	close()
+	fight_selected.emit()
+
+
+func _on_bag_button_pressed() -> void:
+	_open_bag()
+
+
+func _on_cancel_button_pressed() -> void:
+	close()
+
+
+func _on_use_button_pressed() -> void:
+	var item: EntityInfo = _get_selected_item()
+	if item == null:
+		return
+
+	close()
+	item_used.emit(item)
+
+
+func _on_equip_button_pressed() -> void:
+	var item: EntityInfo = _get_selected_item()
+	if item == null:
+		return
+
+	close()
+	item_equipped.emit(item)
+
+
+func _on_give_button_pressed() -> void:
+	var item: EntityInfo = _get_selected_item()
+	if item == null:
+		return
+
+	close()
+	item_given.emit(item)
+
+
+func _on_drop_button_pressed() -> void:
+	var item: EntityInfo = _get_selected_item()
+	if item == null:
+		return
+
+	close()
+	item_dropped.emit(item)
+
+
+func _on_bag_cancel_button_pressed() -> void:
+	open()
